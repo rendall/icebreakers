@@ -1,7 +1,4 @@
 import {
-  toSlug,
-  isSlugMatch,
-  reverseSlug,
   removeListMarkdown,
   parseCredit,
   isTheme,
@@ -50,24 +47,6 @@ describe("Utility Functions", () => {
     localStorage.clear();
     jest.restoreAllMocks();
   });
-  test("toSlug", () => {
-    expect(toSlug("Hello World")).toBe("hello-world");
-    expect(toSlug("Hello   World")).toBe("hello-world");
-    expect(toSlug("Hello_World")).toBe("helloworld");
-    expect(toSlug("Hello! World?")).toBe("hello-world");
-  });
-
-  test("isSlugMatch", () => {
-    expect(isSlugMatch("hello-world", "Hello World")).toBeTruthy();
-    expect(isSlugMatch("hello-world", "Goodbye World")).toBeFalsy();
-  });
-
-  test("reverseSlug", () => {
-    const questions = ["Hello World", "Goodbye World"];
-    expect(reverseSlug("hello-world", questions)).toBe("Hello World");
-    expect(reverseSlug("goodbye-world", questions)).toBe("Goodbye World");
-  });
-
   test("removeListMarkdown", () => {
     expect(removeListMarkdown("* Hello World")).toBe("Hello World");
   });

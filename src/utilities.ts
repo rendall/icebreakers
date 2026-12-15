@@ -8,20 +8,6 @@ export type Theme = {
   font: string;
 };
 
-export const toSlug = (str: string):string => str
-    .toLowerCase()
-    .replace(/ /g, "-")
-    .replace(/[^\w-]+/g, "")
-    .replace(/_/g, "")
-    .replace(/-{2,}/g, "-")
-    .replace(/-$/, "")
-    .replace(/^-/, "")
-
-export const isSlugMatch = (slug: string, question: string) => slug === toSlug(question);
-
-export const reverseSlug = (slug: string, questions: string[]) => questions.find((question) => isSlugMatch(slug, question));
-
-
 export const LOCAL_STORE_QUESTIONS_KEY = "icebreaker-questions";
 export const LOCAL_STORE_INDEX_KEY = "icebreaker-index";
 export const LOCAL_STORE_THEME_KEY = "icebreaker-theme";
@@ -287,14 +273,6 @@ export const setupUI = (questions: Question[]) => {
     ) as HTMLAnchorElement;
     creditLink.href = question.credit.href;
     creditLink.innerHTML = question.credit.name;
-
-    const postLink = document.querySelector(
-      "#post-link"
-    ) as HTMLAnchorElement;
-
-    const origin = postLink.dataset.origin;
-    const postHref = `${origin}/${toSlug(question.question)}`;
-    postLink.href = postHref;
 
     fitDisplay();
   };
