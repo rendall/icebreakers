@@ -41,6 +41,10 @@ footer {
   padding: 1rem;
 }
 
+.footer-col-1 {
+  margin: 0 0 0.75rem;
+}
+
 .footer-col-3 {
   align-items: center;
   display: flex;
@@ -148,7 +152,7 @@ a:visited {
 
   footer {
     flex-direction: row;
-    align-items: flex-end;
+    align-items: center;
   }
 
   footer > * {
@@ -156,6 +160,7 @@ a:visited {
   }
 
   .footer-col-1 {
+    margin: 0;
     order: 1;
   }
 

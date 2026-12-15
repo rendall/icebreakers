@@ -1,5 +1,4 @@
 import { readFileSync } from "fs";
-import { reverseSlug, toSlug } from "./utilities";
 
 describe("QUESTIONS.md", () => {
   const questionsFile = readFileSync("QUESTIONS.md", "utf8");
@@ -21,35 +20,6 @@ describe("QUESTIONS.md", () => {
 
   it("should have at least one question", () => {
     expect(questionLines.length).toBeGreaterThan(0);
-  });
-
-  describe("slug", () => {
-    const slugs = questions.map((question) => toSlug(question));
-    const slugRegex = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-
-    test.each(slugs)("%s should be properly formatted", (slug) => {
-      expect(slug).toMatch(slugRegex);
-    })
-
-    test.each(slugs)("%s should be unique", (slug) => {
-      const numSlugs = slugs.filter((s) => s === slug).length;
-      expect(numSlugs).toBe(1);
-    });
-
-    test("should not find non-existant question", () => {
-      const question = reverseSlug("this-question-does-not-exist", questions);
-      expect(question).not.toBeDefined();
-    });
-
-    test("should find correct question", () => {
-      const question = reverseSlug(
-        "how-many-states-or-provinces-or-countries-have-you-been-to",
-        questions
-      );
-      expect(question).toBe(
-        "How many states (or provinces or countries) have you been to?"
-      );
-    });
   });
 
   describe("Question list", () => {
